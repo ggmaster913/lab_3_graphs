@@ -2,8 +2,7 @@
 #include <gtest/gtest.h>
 #include <limits>
 
-namespace lab {
-namespace {
+using namespace lab;
 
 TEST(Generator, EmptyAndOneVertexForEveryTopology) {
     for (int n = 0; n <= 1; ++n) {
@@ -34,28 +33,33 @@ TEST(Generator, DeterministicShapesAndConstantWeights) {
     }
 }
 
+static void checkGeneratedPairs(const Graph<int>& graph, int expectedEdges) {
+    int pairs = 0;
+    int entries = 0;
+    for (int u = 0; u < graph.size(); ++u) {
+        ASSERT_FALSE(graph.hasEdge(u, u));
+        entries += graph.neighbors(u).GetLength();
+        for (int v = u + 1; v < graph.size(); ++v) {
+            ASSERT_EQ(graph.hasEdge(u, v), graph.hasEdge(v, u));
+            if (!graph.hasEdge(u, v)) continue;
+            ++pairs;
+            ASSERT_EQ(graph.weight(u, v), graph.weight(v, u));
+            ASSERT_GE(graph.weight(u, v), 0);
+            ASSERT_LE(graph.weight(u, v), 3);
+        }
+    }
+    ASSERT_EQ(entries, expectedEdges * 2);
+    ASSERT_EQ(pairs, expectedEdges);
+}
+
 TEST(Generator, EveryPossibleEdgeCountOnSmallGraphs) {
     for (int n = 2; n <= 10; ++n) {
         for (int e = 0; e <= n * (n - 1) / 2; ++e) {
-            Graph<int> g = generate<int>({Topology::Random, n, e, 23, 0, 3});
-            ASSERT_EQ(g.size(), n);
-            ASSERT_EQ(g.edgeCount(), e);
-            int pairs = 0;
-            int entries = 0;
-            for (int u = 0; u < n; ++u) {
-                ASSERT_FALSE(g.hasEdge(u, u));
-                entries += g.neighbors(u).GetLength();
-                for (int v = u + 1; v < n; ++v) {
-                    ASSERT_EQ(g.hasEdge(u, v), g.hasEdge(v, u));
-                    if (!g.hasEdge(u, v)) continue;
-                    ++pairs;
-                    ASSERT_EQ(g.weight(u, v), g.weight(v, u));
-                    ASSERT_GE(g.weight(u, v), 0);
-                    ASSERT_LE(g.weight(u, v), 3);
-                }
-            }
-            ASSERT_EQ(entries, e * 2);
-            ASSERT_EQ(pairs, e);
+            SCOPED_TRACE(testing::Message() << "V=" << n << ", E=" << e);
+            const Graph<int> graph = generate<int>({Topology::Random, n, e, 23, 0, 3});
+            ASSERT_EQ(graph.size(), n);
+            ASSERT_EQ(graph.edgeCount(), e);
+            checkGeneratedPairs(graph, e);
         }
     }
 }
@@ -88,6 +92,22 @@ TEST(Generator, RepeatSeedAndChangeWeightRange) {
     }
     EXPECT_TRUE(differentPairs);
     EXPECT_TRUE(differentWeights);
+}
+
+TEST(Generator, EdgeCountLimitsAtMaximumSize) {
+    const int n = maxVertices;
+    const int maximum = n * (n - 1) / 2;
+    const Graph<int> empty = generate<int>({Topology::Random, n, 0, 12, 0, 1});
+    const Graph<int> full = generate<int>({Topology::Random, n, maximum, 12, 0, 1});
+
+    EXPECT_EQ(empty.edgeCount(), 0);
+    EXPECT_EQ(full.edgeCount(), maximum);
+    for (int u = 0; u < n; ++u) {
+        ASSERT_EQ(empty.neighbors(u).GetLength(), 0);
+        ASSERT_EQ(full.neighbors(u).GetLength(), n - 1);
+    }
+    EXPECT_THROW(generate<int>({Topology::Random, n, maximum + 1, 12, 0, 1}),
+                 std::invalid_argument);
 }
 
 TEST(Generator, AlmostCompleteAtMaximumSize) {
@@ -142,6 +162,3 @@ TEST(Generator, InvalidParametersDoNotReplacePreviousGraph) {
         ASSERT_EQ(graph.weight(0, 1), 0.5);
     }
 }
-
-} // namespace
-} // namespace lab

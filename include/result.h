@@ -1,51 +1,60 @@
 #pragma once
 
-#include "collections/DynamicArray.h"
-
-#include <stdexcept>
+#include "trace.h"
 
 namespace lab {
 
-// Снимок одного запуска. В нём нет ссылок на граф и на временные данные поиска.
+enum class Algorithm;
+template<class W> class Graph;
+
+namespace detail {
+
 template<class W>
-struct Paths {
-    int source;
-    DynamicArray<bool> reachable;
-    DynamicArray<W> distance;  // Читать только для достигнутых вершин.
-    DynamicArray<int> parent;
-
-    DynamicArray<int> pathTo(int target) const {
-        const int n = reachable.GetSize();
-        if (target < 0 || target >= n)
-            throw std::out_of_range("Нет такой целевой вершины");
-        if (!reachable[target])
-            return DynamicArray<int>(0);
-
-        // Сначала проверяем цепочку. Даже при цикле проверка займёт не более V шагов.
-        int length = 1;
-        int v = target;
-        while (v != source) {
-            v = parent[v];
-            if (v < 0 || v >= n || !reachable[v] || length == n)
-                throw std::logic_error("Повреждена цепочка предшественников");
-            ++length;
-        }
-
-        // Идём от цели к источнику, заполняя маршрут с конца.
-        DynamicArray<int> route(length);
-        v = target;
-        for (int i = length - 1; i >= 0; --i) {
-            route[i] = v;
-            if (i > 0)
-                v = parent[v];
-        }
-        return route;
-    }
+struct Mark {
+    bool reached = false;
+    W distance{};
+    int parent = -1;
 };
 
-struct Components {
-    int count;
-    DynamicArray<int> label;  // Номера компонент от 0 до count − 1.
+} // namespace detail
+
+// Снимок одного поиска. Внутри только номер источника и собственный массив
+// меток, поэтому чтение маршрута не зависит от времени жизни графа.
+template<class W>
+class Paths {
+public:
+    int source() const { return source_; }
+    int size() const { return marks_.GetSize(); }
+    bool reachable(int v) const { return marks_[v].reached; }
+    W distance(int v) const;  // Ошибка, если до v нет пути.
+    int parent(int v) const { return marks_[v].parent; }  // −1, если предшественника нет.
+    DynamicArray<int> pathTo(int target) const;
+
+private:
+    int source_;
+    DynamicArray<detail::Mark<W>> marks_;
+
+    Paths(int source, int n);
+    template<class T>
+    friend Paths<T> shortestPaths(const Graph<T>&, int, Algorithm, Trace<T>*, int*);
 };
 
-}  // namespace lab
+class Components {
+public:
+    int count() const { return count_; }
+    int size() const { return labels_.GetSize(); }
+    int label(int v) const { return labels_[v]; }  // Нумерация с нуля.
+    const DynamicArray<int>& labels() const { return labels_; }
+
+private:
+    int count_ = 0;
+    DynamicArray<int> labels_;
+
+    explicit Components(int n);
+    template<class W>
+    friend Components components(const Graph<W>&, Trace<W>*);
+};
+
+} // namespace lab
+
+#include "result.tpp"

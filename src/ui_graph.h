@@ -44,7 +44,8 @@ public:
         form->addRow(error);
         QDialogButtonBox* buttons = new QDialogButtonBox;
         buttons->addButton("Отмена", QDialogButtonBox::RejectRole);
-        buttons->addButton("Создать", QDialogButtonBox::AcceptRole)->setObjectName("primary");
+        create = buttons->addButton("Создать", QDialogButtonBox::AcceptRole);
+        create->setObjectName("primary");
         form->addRow(buttons);
         connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::reject);
         connect(buttons, &QDialogButtonBox::accepted, this, &NewGraph::submit);
@@ -59,6 +60,11 @@ public:
     QLineEdit* low = new QLineEdit("0");
     QLineEdit* high = new QLineEdit("9");
     QLabel* error = new QLabel;
+
+    QPushButton* create;
+
+private:
+    Graph<double>& graph_;
 
     void submit() {
         try {
@@ -81,9 +87,6 @@ public:
             error->setText(QString::fromUtf8(e.what()));
         }
     }
-
-private:
-    Graph<double>& graph_;
 
     void updateFields() {
         bool automatic = topology->currentIndex() != 0;
@@ -108,6 +111,8 @@ public:
         connect(page_, qOverload<int>(&QSpinBox::valueChanged), this, &InputData::showPage);
     }
 
+    QString text() const { return text_->toPlainText(); }
+
     void refresh() {
         bool paged = graph_.edgeCount() > 3000;
         page_->setVisible(paged);
@@ -130,7 +135,7 @@ private:
         QString text = "Каждая пара показана один раз, у меньшего номера.\n";
         int start = 8 * (page_->value() - 1);
         for (int u = start; u < start + 8 && u < graph_.size(); ++u) {
-            const MutableArraySequence<Edge<double>>& edges = graph_.neighbors(u);
+            const Sequence<Edge<double>>& edges = graph_.neighbors(u);
             text += QString("\nВершина %1, соседей %2\n").arg(name(u)).arg(edges.GetLength());
             for (int i = 0; i < edges.GetLength(); ++i) {
                 const Edge<double>& edge = edges[i];

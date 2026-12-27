@@ -26,7 +26,7 @@ void help() {
   путь б A D                     Беллман — Форд, с шагами при V ≤ 12
   компоненты                     показать разбиение и ход обхода
   проверка A                     проверить оба поиска и компоненты (без A при V = 0)
-  замер A 9                      сравнить, от 1 до 101 повторов
+  замер A 9                      сравнить поиски и отдельно измерить BFS (1–101 повтор)
   csv файл.csv                   сохранить последний замер
   помощь                         список команд
   выход                          завершить работу
@@ -111,7 +111,7 @@ void edit(Graph<double>& graph, const std::string& command, std::istream& in) {
     }
 }
 
-void search(const Graph<double>& graph, std::istream& in, std::ostream* trace) {
+void search(const Graph<double>& graph, std::istream& in, Trace<double>* trace) {
     const std::string mode = word(in);
     Algorithm algorithm;
     if (mode == "д") algorithm = Algorithm::Dijkstra;
@@ -120,8 +120,9 @@ void search(const Graph<double>& graph, std::istream& in, std::ostream* trace) {
     const int source = vertex(in);
     const int target = vertex(in);
     finish(in);
-    graph.vertex(target);
+    graph.checkVertex(target);
     const Paths<double> result = shortestPaths(graph, source, algorithm, trace);
+    if (trace) std::cout << describeTrace(*trace);
     std::cout << describePaths(result, target);
 }
 
@@ -134,12 +135,14 @@ public:
         std::istringstream in(line);
         std::string command;
         if (!(in >> command)) return true;
-        std::ostream* trace = graph.size() <= 12 ? &std::cout : nullptr;
+        Trace<double> steps;
+        Trace<double>* trace = graph.size() <= 12 ? &steps : nullptr;
 
         if (command == "выход") {
             finish(in);
             return false;
         } else if (command == "помощь") {
+            finish(in);
             help();
         } else if (command == "пример" || command == "новый" || command == "ген" ||
                    command == "добавить" || command == "вес" || command == "удалить") {
@@ -155,7 +158,9 @@ public:
             search(graph, in, trace);
         } else if (command == "компоненты") {
             finish(in);
-            std::cout << describeComponents(components(graph, trace));
+            const Components parts = components(graph, trace);
+            if (trace) std::cout << describeTrace(*trace);
+            std::cout << describeComponents(parts);
         } else if (command == "проверка") {
             const int source = graph.size() ? vertex(in) : 0;
             finish(in);
@@ -189,6 +194,8 @@ int main() {
     std::string line;
     while (std::cout << "\n> " && std::getline(std::cin, line)) {
         try {
+            // При чтении сценария с CRLF возврат каретки не входит в имя файла CSV.
+            if (!line.empty() && line.back() == '\r') line.pop_back();
             if (!session.execute(line)) break;
         } catch (const std::exception& error) {
             std::cout << "Ошибка. " << error.what() << '\n';

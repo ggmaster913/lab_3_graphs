@@ -1,12 +1,11 @@
 #include "ui_graph.h"
+#include "ui_smoke.h"
 
 #include <QApplication>
-#include <QFileDialog>
+#include <QButtonGroup>
 #include <QScreen>
 #include <QStyle>
 #include <QTabWidget>
-#include <limits>
-#include <sstream>
 
 namespace lab::ui {
 
@@ -55,6 +54,7 @@ QVBoxLayout* panel(QBoxLayout* parent, int stretch = 0) {
 class Window final : public QWidget {
 public:
     Window() {
+        connect(&buttons_, &QButtonGroup::idClicked, this, &Window::handleAction);
         setObjectName("window");
         setWindowTitle("ЛР 3. Алгоритмы на графах");
         QVBoxLayout* page = new QVBoxLayout(this);
@@ -66,8 +66,8 @@ public:
         header->addSpacing(14);
         header->addWidget(stats_);
         header->addStretch();
-        header->addWidget(button("Вернуть пример", &Window::example));
-        header->addWidget(button("Создать граф…", &Window::create));
+        header->addWidget(button("Вернуть пример", Example));
+        header->addWidget(button("Создать граф…", Create));
 
         QHBoxLayout* columns = new QHBoxLayout;
         page->addLayout(columns, 1);
@@ -98,8 +98,17 @@ public:
     bool smoke(const QString& file);
 
 private:
+    bool checkExample(const QString& file);
+    bool checkEditing(const QString& file);
+    bool checkCreation(const QString& file);
+
+    enum Action { Example, Create, Search, Groups, AddEdge, UpdateEdge, DeleteEdge, Verify, Measure, Export };
     Graph<double> graph_;
     Timing timing_{};
+    QButtonGroup buttons_;
+
+    // Виджеты после добавления в компоновку принадлежат её окну или панели.
+    // Указатели нужны только для чтения и обновления элементов управления.
     QLabel* stats_ = label("");
     QLabel* answer_ = label("", "answer");
     QLabel* status_ = label("");
@@ -109,30 +118,41 @@ private:
     QComboBox* target_ = new QComboBox;
     QComboBox* left_ = new QComboBox;
     QComboBox* right_ = new QComboBox;
-    QLineEdit* weight_ = new QLineEdit("0");
+    QLineEdit* weight_ = new QLineEdit;
     QTabWidget* tabs_ = new QTabWidget;
     InputData* data_ = new InputData(graph_);
     QPlainTextEdit* result_ = new QPlainTextEdit;
     QPlainTextEdit* steps_ = new QPlainTextEdit;
     QPlainTextEdit* check_ = new QPlainTextEdit;
     QPlainTextEdit* times_ = new QPlainTextEdit;
-    QPushButton* editWeight_ = nullptr;
-    QPushButton* csv_ = nullptr;
 
-    // Исключения из библиотеки не должны покидать обработчик события Qt.
-    QPushButton* button(const QString& text, void (Window::*action)()) {
+    QPushButton* button(const QString& text, Action action) {
         QPushButton* item = new QPushButton(text);
-        connect(item, &QPushButton::clicked, this, [this, action] {
-            status_->setStyleSheet("");
-            status_->clear();
-            try {
-                (this->*action)();
-            } catch (const std::exception& e) {
-                status_->setStyleSheet("color:#b53624; font-weight:bold");
-                status_->setText(QString::fromUtf8(e.what()));
-            }
-        });
+        buttons_.addButton(item, action);
         return item;
+    }
+
+    // Кнопки вызывают один обработчик. Ошибка ввода остаётся внутри события Qt.
+    void handleAction(int action) {
+        status_->setStyleSheet("");
+        status_->clear();
+        try {
+            switch (action) {
+                case Example: example(); break;
+                case Create: create(); break;
+                case Search: search(); break;
+                case Groups: groups(); break;
+                case AddEdge: addEdge(); break;
+                case UpdateEdge: updateEdge(); break;
+                case DeleteEdge: deleteEdge(); break;
+                case Verify: verifyGraph(); break;
+                case Measure: measure(); break;
+                case Export: save(); break;
+            }
+        } catch (const std::exception& e) {
+            status_->setStyleSheet("color:#b53624; font-weight:bold");
+            status_->setText(QString::fromUtf8(e.what()));
+        }
     }
 
     void controls(QVBoxLayout* layout) {
@@ -145,10 +165,10 @@ private:
         route->addWidget(source_, 1, 0);
         route->addWidget(target_, 1, 1);
         layout->addLayout(route);
-        QPushButton* search = button("Найти путь", &Window::search);
+        QPushButton* search = button("Найти путь", Search);
         search->setObjectName("primary");
         layout->addWidget(search);
-        layout->addWidget(button("Компоненты", &Window::groups));
+        layout->addWidget(button("Компоненты", Groups));
         layout->addStretch();
 
         layout->addWidget(label("Изменить ребро", "heading"));
@@ -159,21 +179,19 @@ private:
         edit->addWidget(left_, 1, 0);
         edit->addWidget(right_, 1, 1);
         edit->addWidget(weight_, 1, 2);
-        edit->addWidget(button("Добавить", &Window::addEdge), 2, 0);
-        editWeight_ = button("Изменить", &Window::updateEdge);
-        edit->addWidget(editWeight_, 2, 1);
-        edit->addWidget(button("Удалить", &Window::deleteEdge), 2, 2);
+        edit->addWidget(button("Добавить", AddEdge), 2, 0);
+        edit->addWidget(button("Изменить", UpdateEdge), 2, 1);
+        edit->addWidget(button("Удалить", DeleteEdge), 2, 2);
         layout->addLayout(edit);
         layout->addStretch();
 
         layout->addWidget(label("Проверка и замеры", "heading"));
-        layout->addWidget(label("Оба поиска из одного источника"));
+        layout->addWidget(label("Два поиска и отдельно обход BFS"));
         QHBoxLayout* actions = new QHBoxLayout;
-        actions->addWidget(button("Проверить", &Window::verifyGraph));
-        actions->addWidget(button("Сравнить", &Window::measure));
+        actions->addWidget(button("Проверить", Verify));
+        actions->addWidget(button("Сравнить", Measure));
         layout->addLayout(actions);
-        csv_ = button("Экспорт CSV…", &Window::save);
-        layout->addWidget(csv_);
+        layout->addWidget(button("Экспорт CSV…", Export));
     }
 
     void resetResult() {
@@ -189,8 +207,8 @@ private:
     void resetAnalysis() {
         resetResult();
         check_->setPlainText("Нажмите «Проверить», чтобы сверить пути и компоненты.");
-        times_->setPlainText("Нажмите «Сравнить», чтобы измерить время двух алгоритмов.");
-        csv_->setEnabled(false);
+        times_->setPlainText("Нажмите «Сравнить», чтобы измерить оба поиска и отдельно обход BFS.");
+        buttons_.button(Export)->setEnabled(false);
     }
 
     void changed() {
@@ -204,6 +222,7 @@ private:
     }
 
     void resetVertices() {
+        weight_->clear();
         for (QComboBox* selector : {source_, target_, left_, right_}) {
             selector->blockSignals(true);
             selector->clear();
@@ -246,14 +265,14 @@ private:
         changed();
     }
 
-    void finish(const std::string& text, const std::ostringstream& trace) {
+    void finish(const std::string& text, const Trace<double>& trace) {
         QString report = QString::fromStdString(text);
         QString first = report.section('\n', 0, 0);
         bool shortTitle = first.size() <= 45;
         answer_->setText(shortTitle ? first : "Маршрут приведён в результате");
         QString details = report.section('\n', 1).trimmed();
         result_->setPlainText(shortTitle && !details.isEmpty() ? details : report);
-        steps_->setPlainText(graph_.size() <= 12 ? QString::fromStdString(trace.str())
+        steps_->setPlainText(graph_.size() <= 12 ? QString::fromStdString(describeTrace(trace))
                                                  : "Шаги доступны до 12 вершин.");
         tabs_->setCurrentWidget(result_);
     }
@@ -261,22 +280,21 @@ private:
     void search() {
         int target = target_->currentIndex();
         Algorithm method = algorithm_->currentIndex() == 0 ? Algorithm::Dijkstra : Algorithm::BellmanFord;
-        std::ostringstream trace;
-        trace.precision(std::numeric_limits<double>::max_digits10);
+        Trace<double> trace;
         Paths<double> paths = shortestPaths(graph_, source_->currentIndex(), method,
                                            graph_.size() <= 12 ? &trace : nullptr);
         canvas_->highlight(paths.pathTo(target), DynamicArray<int>());
         finish(describePaths(paths, target), trace);
         if (canvas_->hasDrawing()) {
-            QString hint = paths.reachable[target] ? "Бирюзовым выделен найденный путь. " : "";
+            QString hint = paths.reachable(target) ? "Бирюзовым выделен найденный путь. " : "";
             status_->setText(hint + "Веса на схеме округлены до 4 значащих цифр.");
         }
     }
 
     void groups() {
-        std::ostringstream trace;
+        Trace<double> trace;
         Components parts = components(graph_, graph_.size() <= 12 ? &trace : nullptr);
-        canvas_->highlight(DynamicArray<int>(), parts.label);
+        canvas_->highlight(DynamicArray<int>(), parts.labels());
         finish(describeComponents(parts), trace);
         if (canvas_->hasDrawing())
             status_->setText("Вершины одной компоненты отмечены одним цветом.");
@@ -291,63 +309,123 @@ private:
         timing_ = compare(graph_, source_->currentIndex(), 9);
         times_->setPlainText(QString::fromStdString(describeTiming(timing_)));
         tabs_->setCurrentWidget(times_);
-        csv_->setEnabled(true);
+        buttons_.button(Export)->setEnabled(true);
     }
 
     void save() {
         QString path = QFileDialog::getSaveFileName(this, "Сохранить замеры", "timing.csv", "CSV (*.csv)");
-        if (path.isEmpty()) return;
+        if (path.isEmpty()) {
+            status_->setText("Сохранение отменено.");
+            return;
+        }
         exportTiming(timing_, path.toStdString());
         status_->setText("Замеры сохранены в " + path);
     }
 };
 
+bool Window::checkExample(const QString& file) {
+    if (!snapshot(*this, file)) return false;
+    for (int method = 0; method < 2; ++method) {
+        algorithm_->setCurrentIndex(method);
+        buttons_.button(Search)->click();
+        if (!answer_->text().contains("A → B → C") || !answer_->text().endsWith(" 3")) return false;
+        if (!steps_->toPlainText().contains("= 3 (было 7)")) return false;
+        if (method == 1 && !steps_->toPlainText().contains("Проход")) return false;
+    }
+    target_->setCurrentIndex(0);
+    buttons_.button(Search)->click();
+    if (!answer_->text().endsWith(" 0")) return false;
+    target_->setCurrentIndex(3);
+    buttons_.button(Search)->click();
+    if (!answer_->text().contains("нет")) return false;
+    buttons_.button(Groups)->click();
+    return result_->toPlainText().contains("{D}") && steps_->toPlainText().contains("очеред");
+}
+
+bool Window::checkEditing(const QString& file) {
+    buttons_.button(AddEdge)->click();
+    buttons_.button(Groups)->click();
+    if (!result_->toPlainText().contains("{A, B, C, D}")) return false;
+    buttons_.button(Search)->click();
+    const QString route = answer_->text();
+    if (!route.contains("A → B → C → D") || !route.endsWith(" 3")) return false;
+    if (!snapshot(*this, file, "connected")) return false;
+    buttons_.button(Verify)->click();
+    if (tabs_->currentWidget() != check_) return false;
+    buttons_.button(Measure)->click();
+    if (tabs_->currentWidget() != times_ || !buttons_.button(Export)->isEnabled()) return false;
+    if (timing_.componentCount != 1 || timing_.reachable != 4 || !times_->toPlainText().contains("BFS"))
+        return false;
+    CsvDialogTest csv;
+    if (!csv.run(buttons_.button(Export), timing_)) return false;
+
+    tabs_->setCurrentWidget(result_);
+    weight_->setText("-1");
+    buttons_.button(UpdateEdge)->click();
+    if (status_->text().isEmpty() || graph_.weight(2, 3) != 0 || answer_->text() != route) return false;
+    if (!buttons_.button(Export)->isEnabled() || !snapshot(*this, file, "error")) return false;
+    source_->setCurrentIndex(3);
+    if (buttons_.button(Export)->isEnabled() || answer_->text() == route) return false;
+    target_->setCurrentIndex(0);
+    buttons_.button(Search)->click();
+    if (!answer_->text().contains("D → C → B → A") || !answer_->text().endsWith(" 3")) return false;
+    buttons_.button(Measure)->click();
+    buttons_.button(DeleteEdge)->click();
+    if (buttons_.button(Export)->isEnabled() || tabs_->currentWidget() != data_) return false;
+    if (answer_->text().contains("D → C") || graph_.hasEdge(2, 3)) return false;
+    buttons_.button(Search)->click();
+    if (!answer_->text().contains("нет")) return false;
+
+    weight_->setText("1.0000000000000002");
+    buttons_.button(AddEdge)->click();
+    if (!data_->text().contains(weight_->text())) return false;
+    buttons_.button(Search)->click();
+    return steps_->toPlainText().contains(weight_->text()) && result_->toPlainText().contains(weight_->text());
+}
+
+bool Window::checkCreation(const QString& file) {
+    QTimer::singleShot(0, createDenseGraph);
+    buttons_.button(Create)->click();
+    if (graph_.size() != 6 || graph_.edgeCount() != 15 || !weight_->text().isEmpty()) return false;
+    buttons_.button(Search)->click();
+    if (!snapshot(*this, file, "dense")) return false;
+    QTimer::singleShot(0, createLargeGraph);
+    buttons_.button(Create)->click();
+    if (graph_.edgeCount() != 4950 || canvas_->hasDrawing() || !data_->text().contains("99")) return false;
+    if (!snapshot(*this, file, "large")) return false;
+    QSpinBox* page = data_->findChild<QSpinBox*>();
+    if (!page || !page->isVisible()) return false;
+    page->setValue(page->maximum());
+    if (!data_->text().contains("98 — 99")) return false;
+    QTimer::singleShot(0, createEmptyGraph);
+    buttons_.button(Create)->click();
+    buttons_.button(Search)->click();
+    if (graph_.size() != 0 || status_->text().isEmpty()) return false;
+    buttons_.button(Groups)->click();
+    if (!answer_->text().endsWith(" 0") || !snapshot(*this, file, "empty")) return false;
+    buttons_.button(Example)->click();
+    return answer_->text().contains("A → B → C");
+}
+
 bool Window::smoke(const QString& file) {
     show();
-    QApplication::processEvents();
-    if (!answer_->text().contains("A → B → C") || !steps_->toPlainText().contains("7")) return false;
-    groups();
-    if (!result_->toPlainText().contains("{D}")) return false;
-    addEdge();
-    target_->setCurrentIndex(3);
-    algorithm_->setCurrentIndex(1);
-    search();
-    if (!answer_->text().contains("A → B → C → D")) return false;
-    verifyGraph();
-    measure();
-    if (!csv_->isEnabled()) return false;
-    weight_->setText("-1");
-    editWeight_->click();
-    if (status_->text().isEmpty() || graph_.weight(2, 3) != 0) return false;
-    deleteEdge();
-    if (csv_->isEnabled()) return false;
-    NewGraph dialog(graph_, this);
-    dialog.topology->setCurrentIndex(4);
-    dialog.edges->setText("16");
-    dialog.submit();
-    if (dialog.error->text().isEmpty() || graph_.size() != 4) return false;
-    dialog.edges->setText("15");
-    dialog.submit();
-    if (graph_.size() != 6 || graph_.edgeCount() != 15) return false;
-    resetVertices();
-    graph_ = Graph<double>(0);
-    resetVertices();
-    groups();
-    if (answer_->text().isEmpty()) return false;
-    example();
-    QApplication::processEvents();
-    return grab().save(file);
+    if (!checkExample(file)) return testFailure("Пример и шаги алгоритмов");
+    if (!checkEditing(file)) return testFailure("Правки, замер и CSV");
+    if (!checkCreation(file)) return testFailure("Создание графа");
+    return true;
 }
 
 } // namespace lab::ui
 
 int main(int argc, char** argv) {
+    const bool smoke = argc == 3 && QString::fromUtf8(argv[1]) == "--smoke";
+    if (smoke) QApplication::setAttribute(Qt::AA_DontUseNativeDialogs);
     QApplication app(argc, argv);
     app.setStyle("Fusion");
     app.setPalette(app.style()->standardPalette());
     app.setStyleSheet(lab::ui::style);
     lab::ui::Window window;
-    if (argc == 3 && QString::fromUtf8(argv[1]) == "--smoke") {
+    if (smoke) {
         window.resize(1100, 720);
         return window.smoke(QString::fromUtf8(argv[2])) ? 0 : 1;
     }

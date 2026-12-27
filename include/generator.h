@@ -48,9 +48,13 @@ public:
             const std::uint64_t random = next();
             // При полном диапазоне uint64_t длина интервала равна 2^64.
             if (width == 0) return static_cast<W>(random);
-            return low + static_cast<W>((random ^ (random >> 32)) % width);
+            // Примешиваем старшие биты, чтобы малые интервалы не зависели
+            // только от младших разрядов линейного генератора.
+            const std::uint64_t mixed = random ^ (random >> 32);
+            return low + static_cast<W>(mixed % width);
         } else {
-            const W fraction = static_cast<W>((next() >> 11) * 0x1.0p-53);
+            // Берём 53 старших разряда и делим на 2^53.
+            const W fraction = static_cast<W>((next() >> 11) / 9007199254740992.0);
             const W value = low + (high - low) * fraction;
             return value > high ? high : value;
         }

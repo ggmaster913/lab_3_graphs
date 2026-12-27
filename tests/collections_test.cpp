@@ -1,7 +1,6 @@
 #include "collections/MutableArraySequence.h"
 #include <gtest/gtest.h>
-
-namespace {
+#include <utility>
 
 TEST(DynamicArray, ValueInitializationAndBounds) {
     EXPECT_THROW(DynamicArray<int>(-1), std::invalid_argument);
@@ -14,6 +13,22 @@ TEST(DynamicArray, ValueInitializationAndBounds) {
     EXPECT_THROW(a.Set(2, 0), std::out_of_range);
     EXPECT_THROW(a.Resize(-1), std::invalid_argument);
     EXPECT_EQ(a.GetSize(), 2);
+}
+
+TEST(DynamicArray, ReserveChangesCapacityOnly) {
+    DynamicArray<int> a(1);
+    a.Set(0, 7);
+    a.Reserve(8);
+    ASSERT_EQ(a.GetSize(), 1);
+    EXPECT_EQ(a[0], 7);
+    EXPECT_THROW(a.Get(1), std::out_of_range);
+    a.Reserve(3);
+    EXPECT_EQ(a.GetCapacity(), 8);
+    a.Resize(5);
+    EXPECT_EQ(a.GetCapacity(), 8);
+    EXPECT_EQ(a.Get(4), 0);
+    EXPECT_THROW(a.Reserve(-1), std::invalid_argument);
+    EXPECT_EQ(a.GetSize(), 5);
 }
 
 TEST(DynamicArray, ResizeRetainsPrefixAndResetsNewItems) {
@@ -38,7 +53,7 @@ TEST(DynamicArray, CopySwapAndMoveAreIndependent) {
     a.Swap(b);
     EXPECT_EQ(a[0], 20);
     EXPECT_EQ(b[0], 7);
-    DynamicArray<int> c(static_cast<DynamicArray<int>&&>(a));
+    DynamicArray<int> c(std::move(a));
     EXPECT_EQ(c[0], 20);
     EXPECT_EQ(a.GetSize(), 0);
     a.Resize(1);
@@ -108,6 +123,18 @@ TEST(MutableArraySequence, AppendFromOwnBufferAndRemove) {
     EXPECT_EQ(a[0], 7);
 }
 
+TEST(MutableArraySequence, FailedAppendKeepsExistingValue) {
+    MutableArraySequence<Fragile> sequence;
+    sequence.Append(Fragile{});
+    sequence[0].value = 7;
+
+    Fragile bad;
+    bad.value = -1;
+    EXPECT_THROW(sequence.Append(bad), std::runtime_error);
+    ASSERT_EQ(sequence.GetLength(), 1);
+    EXPECT_EQ(sequence.GetFirst().value, 7);
+}
+
 TEST(MutableArraySequence, NestedArraysOwnSeparateBuffers) {
     DynamicArray<MutableArraySequence<double>> a(2);
     a[0].Append(1.25);
@@ -117,5 +144,3 @@ TEST(MutableArraySequence, NestedArraysOwnSeparateBuffers) {
     EXPECT_DOUBLE_EQ(a[0][0], 1.25);
     EXPECT_EQ(a[1].GetLength(), 0);
 }
-
-} // namespace

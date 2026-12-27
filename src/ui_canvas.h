@@ -91,7 +91,7 @@ private:
         // Сначала проводим линии под всеми подписями.
         for (int pass = 0; pass < 2; ++pass) {
             for (int u = 0; u < graph_.size(); ++u) {
-                const MutableArraySequence<Edge<double>>& edges = graph_.neighbors(u);
+                const Sequence<Edge<double>>& edges = graph_.neighbors(u);
                 for (int i = 0; i < edges.GetLength(); ++i) {
                     const Edge<double>& edge = edges[i];
                     int v = edge.to;

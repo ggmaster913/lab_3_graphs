@@ -1,7 +1,6 @@
 #pragma once
 
 #include "DynamicArray.h"
-#include <limits>
 #include <stdexcept>
 
 template <typename T>
@@ -56,23 +55,26 @@ void DynamicArray<T>::Set(int index, const T& value) {
 }
 
 template <typename T>
-void DynamicArray<T>::Resize(int newSize) {
-    if (newSize < 0) throw std::invalid_argument("Размер массива не может быть отрицательным");
-    if (newSize <= capacity) {
-        for (int i = size; i < newSize; i++) data[i] = T();
-        size = newSize;
-        return;
-    }
-    // Удваиваем ёмкость, когда результат представим. Старый буфер остаётся
-    // нетронутым до успешного копирования всех элементов.
-    int newCapacity = newSize;
-    if (capacity <= std::numeric_limits<int>::max() / 2 && capacity * 2 > newSize) {
-        newCapacity = capacity * 2;
-    }
+void DynamicArray<T>::Reserve(int newCapacity) {
+    if (newCapacity < 0) throw std::invalid_argument("Ёмкость массива не может быть отрицательной");
+    if (newCapacity <= capacity) return;
+
+    // Логическая длина не меняется. Старый буфер остаётся у массива до конца копирования.
     DynamicArray<T> next(newCapacity);
     for (int i = 0; i < size; i++) next.data[i] = data[i];
-    next.size = newSize;
+    next.size = size;
     Swap(next);
+}
+
+template <typename T>
+void DynamicArray<T>::Resize(int newSize) {
+    if (newSize < 0) throw std::invalid_argument("Размер массива не может быть отрицательным");
+    if (newSize > capacity) {
+        Reserve(newSize);  // Новые ячейки уже инициализированы при выделении.
+    } else {
+        for (int i = size; i < newSize; i++) data[i] = T();
+    }
+    size = newSize;
 }
 
 template <typename T>

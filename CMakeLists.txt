@@ -20,11 +20,12 @@ add_library(graph_core INTERFACE)
 target_include_directories(graph_core INTERFACE include)
 target_compile_features(graph_core INTERFACE cxx_std_20)
 
-add_library(graph_app src/application.cpp src/benchmark.cpp)
+add_library(graph_app src/application.cpp src/benchmark.cpp src/edge_order.cpp)
 target_link_libraries(graph_app PUBLIC graph_core)
 add_executable(lab3 src/main.cpp)
 target_link_libraries(lab3 PRIVATE graph_app)
 add_executable(lab3_bench src/series.cpp)
+target_compile_definitions(lab3_bench PRIVATE LAB_BUILD_TYPE="$<CONFIG>")
 target_link_libraries(lab3_bench PRIVATE graph_app)
 
 if(LAB_GUI)

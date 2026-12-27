@@ -1,22 +1,53 @@
 #include "graph.h"
 #include <gtest/gtest.h>
 #include <limits>
+#include <utility>
 
-namespace lab {
-namespace {
+using namespace lab;
 
 TEST(Graph, SizeAndIsolatedVertices) {
     EXPECT_THROW(Graph<int>(-1), std::invalid_argument);
     EXPECT_THROW(Graph<int>(maxVertices + 1), std::invalid_argument);
     Graph<int> empty;
     EXPECT_EQ(empty.size(), 0);
-    EXPECT_THROW(empty.vertex(0), std::out_of_range);
+    EXPECT_THROW(empty.checkVertex(0), std::out_of_range);
     Graph<int> graph(maxVertices);
     EXPECT_EQ(graph.edgeCount(), 0);
     for (int i = 0; i < graph.size(); ++i) {
-        EXPECT_EQ(graph.vertex(i).id, i);
+        EXPECT_NO_THROW(graph.checkVertex(i));
         EXPECT_EQ(graph.neighbors(i).GetLength(), 0);
     }
+}
+
+static void checkSymmetryAndDegrees(const Graph<int>& graph) {
+    int total = 0;
+    for (int u = 0; u < graph.size(); ++u) {
+        const Sequence<Edge<int>>& list = graph.neighbors(u);
+        total += list.GetLength();
+        for (int i = 0; i < list.GetLength(); ++i) {
+            const Edge<int>& edge = list[i];
+            ASSERT_NE(edge.to, u);
+            ASSERT_TRUE(graph.hasEdge(edge.to, u));
+            EXPECT_EQ(graph.weight(edge.to, u), edge.weight);
+        }
+    }
+    EXPECT_EQ(total, 2 * graph.edgeCount());
+}
+
+TEST(Graph, DegreeSumAfterEditsAndRejections) {
+    Graph<int> graph(4);
+    graph.addEdge(2, 0, 7);
+    graph.addEdge(0, 1, 2);
+    graph.addEdge(1, 2, 1);
+    checkSymmetryAndDegrees(graph);
+
+    graph.setWeight(0, 2, 0);
+    EXPECT_THROW(graph.addEdge(0, 1, 3), std::invalid_argument);
+    EXPECT_THROW(graph.removeEdge(2, 3), std::invalid_argument);
+    checkSymmetryAndDegrees(graph);
+
+    graph.removeEdge(0, 2);
+    checkSymmetryAndDegrees(graph);
 }
 
 TEST(Graph, EditBothDirectionsAndPreserveZero) {
@@ -49,8 +80,9 @@ TEST(Graph, EditBothDirectionsAndPreserveZero) {
 TEST(Graph, RejectInvalidVerticesAtEveryEntry) {
     Graph<int> graph(2);
     graph.addEdge(0, 1, 4);
-    for (int bad = -1; bad <= 2; bad += 3) {
-        EXPECT_THROW(graph.vertex(bad), std::out_of_range);
+    const int invalid[] = {-1, graph.size()};
+    for (int bad : invalid) {
+        EXPECT_THROW(graph.checkVertex(bad), std::out_of_range);
         EXPECT_THROW(graph.neighbors(bad), std::out_of_range);
         EXPECT_THROW(graph.addEdge(bad, 0, 3), std::out_of_range);
         EXPECT_THROW(graph.setWeight(1, bad, 3), std::out_of_range);
@@ -89,11 +121,8 @@ TEST(Graph, CopyAndMoveKeepOwnersIndependent) {
     assigned.setWeight(2, 1, 3);
     EXPECT_EQ(original.weight(1, 2), 8);
     EXPECT_EQ(copy.edgeCount(), 0);
-    copy = static_cast<Graph<int>&&>(assigned);
+    copy = std::move(assigned);
     EXPECT_EQ(copy.weight(1, 2), 3);
     EXPECT_EQ(assigned.size(), 0);
     EXPECT_EQ(assigned.edgeCount(), 0);
 }
-
-} // namespace
-} // namespace lab

@@ -19,6 +19,7 @@ public:
     int GetCapacity() const;
     void Set(int index, const T& value);
 
+    void Reserve(int newCapacity);
     void Resize(int newSize);
     void Swap(DynamicArray<T>& other) noexcept;
     DynamicArray<T>& operator=(const DynamicArray<T>& other);

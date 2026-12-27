@@ -4,8 +4,7 @@
 #include <gtest/gtest.h>
 #include <limits>
 
-namespace lab {
-namespace {
+using namespace lab;
 
 TEST(Verification, EverySourceOnRandomGraphs) {
     for (int n = 1; n <= 10; ++n) {
@@ -36,9 +35,9 @@ TEST(Verification, EqualCostsWithDifferentRoutes) {
     g.addEdge(2, 3, 1);
     const Paths<int> dijkstra = shortestPaths(g, 0, Algorithm::Dijkstra);
     const Paths<int> bellman = shortestPaths(g, 0, Algorithm::BellmanFord);
-    EXPECT_EQ(dijkstra.distance[3], 2);
-    EXPECT_EQ(bellman.distance[3], 2);
-    EXPECT_NE(dijkstra.parent[3], bellman.parent[3]);
+    EXPECT_EQ(dijkstra.distance(3), 2);
+    EXPECT_EQ(bellman.distance(3), 2);
+    EXPECT_NE(dijkstra.parent(3), bellman.parent(3));
     EXPECT_NO_THROW(verify(g, 0));
 }
 
@@ -72,14 +71,14 @@ TEST(Verification, DetectsMergedAndSplitGroups) {
     Graph<int> g(4);
     g.addEdge(0, 1, 0);
     g.addEdge(2, 3, 0);
-    Components parts = components(g);
-    parts.label[1] = parts.label[2];
-    EXPECT_THROW(detail::checkPartition(g, parts), std::logic_error);
+    const Components separate = components(g);
 
-    parts.label[0] = parts.label[2] = parts.label[3] = 0;
-    parts.label[1] = 0;
-    parts.count = 1;
-    EXPECT_THROW(detail::checkPartition(g, parts), std::logic_error);
+    g.addEdge(1, 2, 0);
+    EXPECT_THROW(detail::checkPartition(g, separate), std::logic_error);
+
+    const Components joined = components(g);
+    g.removeEdge(1, 2);
+    EXPECT_THROW(detail::checkPartition(g, joined), std::logic_error);
 }
 
 TEST(Verification, DetectsInvalidDistanceRouteAndReachability) {
@@ -88,17 +87,19 @@ TEST(Verification, DetectsInvalidDistanceRouteAndReachability) {
     g.addEdge(1, 2, 1);
     g.addEdge(0, 2, 7);
     const Components parts = components(g);
-    Paths<int> paths = shortestPaths(g, 0, Algorithm::Dijkstra);
-    paths.distance[2] = 2;
-    EXPECT_THROW(detail::checkReference(g, paths, parts), std::logic_error);
-    EXPECT_THROW(detail::checkRoutes(g, 0, paths, parts), std::logic_error);
-    paths.distance[2] = 3;
-    paths.parent[2] = 0;
-    EXPECT_THROW(detail::checkRoutes(g, 0, paths, parts), std::logic_error);
-    paths.reachable[2] = false;
-    EXPECT_THROW(detail::checkReference(g, paths, parts), std::logic_error);
-    EXPECT_THROW(detail::checkRoutes(g, 0, paths, parts), std::logic_error);
-}
+    const Paths<int> paths = shortestPaths(g, 0, Algorithm::Dijkstra);
 
-} // namespace
-} // namespace lab
+    // Намеренно проверяем старый снимок после изменения графа.
+    g.setWeight(1, 2, 2);
+    EXPECT_THROW(detail::checkReference(g, paths, parts), std::logic_error);
+    EXPECT_THROW(detail::checkRoutes(g, 0, paths, parts), std::logic_error);
+
+    g.setWeight(0, 2, 1);
+    EXPECT_THROW(detail::checkRoutes(g, 0, paths, parts), std::logic_error);
+
+    g.removeEdge(0, 2);
+    g.removeEdge(1, 2);
+    const Components separate = components(g);
+    EXPECT_THROW(detail::checkReference(g, paths, separate), std::logic_error);
+    EXPECT_THROW(detail::checkRoutes(g, 0, paths, separate), std::logic_error);
+}
