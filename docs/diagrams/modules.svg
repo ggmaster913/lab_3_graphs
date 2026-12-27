@@ -1,27 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1040" height="345" viewBox="0 0 1040 345">
  <title>Вызовы между модулями</title>
  <defs>
-  <marker id="arrow" markerWidth="7" markerHeight="7" refX="6.8" refY="3.5" orient="auto"><path fill="#385a72" d="M0 0L7 3.5 0 7Z"/></marker>
+  <marker id="arrow" markerWidth="7" markerHeight="7" refX="6.8" refY="3.5" orient="auto"><path fill="#191C20" d="M0 0L7 3.5 0 7Z"/></marker>
  </defs>
- <rect x="4" y="115" width="1032" height="226" rx="14" fill="#f3f7fa" stroke="#68879b" stroke-width="2"/>
- <g fill="#14344d">
+ <rect x="4" y="115" width="1032" height="226" rx="14" fill="#ffffff" stroke="#555B63" stroke-width="2"/>
+ <g fill="#ffffff" stroke="#24272B" stroke-width="2.4">
   <rect x="65" y="4" width="360" height="54" rx="7"/><rect x="615" y="4" width="360" height="54" rx="7"/>
  </g>
- <g fill="#e1f3f1" stroke="#006d69" stroke-width="2.4">
+ <g fill="#ffffff" stroke="#24272B" stroke-width="2.4">
   <rect x="35" y="146" width="200" height="57" rx="7"/><rect x="275" y="253" width="200" height="57" rx="7"/>
   <rect x="535" y="146" width="200" height="57" rx="7"/><rect x="535" y="253" width="200" height="57" rx="7"/>
   <rect x="805" y="146" width="200" height="57" rx="7"/><rect x="805" y="253" width="200" height="57" rx="7"/>
  </g>
- <g font-family="Arial,sans-serif" text-anchor="middle" fill="#14344d" font-size="24" font-weight="bold">
-  <text fill="white" x="245" y="39">Приложение</text><text fill="white" x="795" y="39">Тесты</text>
+ <g font-family="Arial,sans-serif" text-anchor="middle" fill="#191C20" font-size="24" font-weight="bold">
+  <text fill="#191C20" x="245" y="39">Приложение</text><text fill="#191C20" x="795" y="39">Тесты</text>
   <text x="135" y="183">Измерения</text><text x="375" y="290">Проверка</text>
   <text x="635" y="183">Алгоритмы</text><text x="635" y="290">Результат</text>
   <text x="905" y="183">Хранение</text><text x="905" y="290">Генерация</text>
  </g>
- <g font-family="Arial,sans-serif" font-size="22" fill="#274b64">
+ <g font-family="Arial,sans-serif" font-size="22" fill="#24272B">
   <text x="129" y="93">к каждому модулю в рамке</text><text x="679" y="93">к каждому модулю в рамке</text>
  </g>
- <g stroke="#385a72" stroke-width="3.2" fill="none" stroke-linejoin="round" marker-end="url(#arrow)">
+ <g stroke="#24272B" stroke-width="3.2" fill="none" stroke-linejoin="round" marker-end="url(#arrow)">
   <path d="M615 31H427"/>
   <path d="M105 58V113"/><path d="M655 58V113"/>
   <path d="M236 174H533"/><path d="M135 204V281H273"/>
