@@ -1,0 +1,45 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "ЛР 3 — Окно Qt",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/lab3_ui",
+            "cwd": "${workspaceFolder}/build",
+            "terminal": "integrated",
+            "preLaunchTask": "Собрать lab3_ui"
+        },
+        {
+            "name": "ЛР 3 — Консоль",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/lab3",
+            "cwd": "${workspaceFolder}/build",
+            "terminal": "integrated",
+            "preLaunchTask": "Собрать lab3"
+        },
+        {
+            "name": "ЛР 3 — Тесты GoogleTest",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/lab_tests",
+            "cwd": "${workspaceFolder}/build",
+            "terminal": "integrated",
+            "preLaunchTask": "Собрать lab_tests"
+        },
+        {
+            "name": "ЛР 3 — Замеры Release",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceFolder}/build-bench/lab3_bench",
+            "cwd": "${workspaceFolder}/build-bench",
+            "terminal": "integrated",
+            "preLaunchTask": "Собрать lab3_bench",
+            "noDebug": true,
+            "args": [
+                "series.csv"
+            ]
+        }
+    ]
+}
