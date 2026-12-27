@@ -58,18 +58,18 @@
 
 ## Карта требований
 
-| Требование | Место в коде | Тест | Как показать |
+| Требование | Реализация | Тест | Как показать |
 |---|---|---|---|
-| Собственные коллекции и копирование | [Массив и последовательность](../include/collections), [происхождение](collections.md) | `MutableArraySequence.NestedCopyFailurePreservesDestination`, `Graph.CopyAndMoveKeepOwnersIndependent` | Добавление идёт через последовательность. Изменить копию и сравнить исходный объект |
-| Симметрия ребра и вес 0 | [Graph](../include/graph.h) | `Graph.EditBothDirectionsAndPreserveZero` | Добавить C–D веса 0 и запустить поиск из D |
-| Проверка ввода | [Правки графа](../include/graph.h), [консоль](../src/main.cpp) | `Graph.InvalidEditsAreAtomic`, `Console.Acceptance` | Заменить 0 на −1, показать старое ребро и повторный ответ |
-| Два поиска, шаги и путь | [Алгоритмы](../include/algorithms.h), [результат](../include/result.h) | `Search.CampusBeforeAndAfterZeroEdge`, `Search.TraceShowsInitialEstimateAndImprovement` | По очереди выбрать оба метода и показать 7 → 3 |
-| Обратное направление и равные пути | [Поиск](../include/algorithms.h), [проверка](../include/verification.h) | `Search.BothDirectionsAndLastPossiblePass`, `Verification.EqualCostsWithDifferentRoutes` | Начать с конца цепи. Сравнить два разных пути равной стоимости в тесте |
-| Целые и дробные веса, переполнение | [Проверка суммы](../include/algorithms.h) | `Search.MaximumIsAValidDistance`, `Search.RealOverflowIsNotUnreachability`, `Verification.FractionalWeightsAtReferenceLimit` | Сопоставить тест с целыми весами и ввод 0.5 в консоли |
-| Компоненты и изоляция | [Обход в ширину](../include/algorithms.h) | `Components.CampusAndIsolatedVertices`, `Components.EntireChainAndWideFrontier` | Нажать «Компоненты» до и после добавления C–D |
-| Четыре топологии, размеры и зерно | [Генератор](../include/generator.h) | `Generator.EveryPossibleEdgeCountOnSmallGraphs`, `Generator.RepeatSeedAndChangeWeightRange`, `Generator.AlmostCompleteAtMaximumSize` | Ввести V = 6, E = 16, затем 15. Повторить с тем же зерном |
-| Автоматическая проверка | [Флойд и контроль маршрутов](../include/verification.h) | `Verification.EverySourceOnRandomGraphs`, `Verification.DetectsMergedAndSplitGroups` | Нажать «Проверить» и открыть тест с повреждённым разбиением |
-| Ввод, видимый результат и сброс | [Консоль](../src/main.cpp), [окно](../src/ui.cpp), [рисунок](../src/ui_canvas.h) | `Console.Acceptance`, `Qt.Smoke` | Вывести вход, шаги, результат. Изменить связь и показать сброс |
-| Время, сравнение, CSV и график | [Замер](../src/benchmark.cpp), [серия](../src/series.cpp), [график](../tools/chart.py) | `Measurement.EvenMedianUsesBothCentralSamples`, `Console.Acceptance` | Нажать «Сравнить», сохранить CSV, открыть [серии](../results/README.md) |
+| Свои коллекции и копирование | [Последовательность](../include/collections/ArraySequence.tpp), [происхождение](collections.md) | `MutableArraySequence.FailedAppendKeepsExistingValue`, `Graph.CopyAndMoveKeepOwnersIndependent` | Открыть добавление, показать независимую копию |
+| Неориентированный граф | [Интерфейс](../include/graph.h), [правки](../include/graph.tpp) | `Graph.DegreeSumAfterEditsAndRejections`, `Graph.InvalidEditsAreAtomic` | Добавить C–D веса 0, отклонить −1, показать оба направления |
+| Два поиска и шаги | [Алгоритмы](../include/algorithms.tpp), [вывод](../src/application.cpp) | `Dijkstra.Campus`, `BellmanFord.Campus`, `Reports.NumericStepsAreFormattedOnlyForDisplay` | Показать изменение 7 → 3 в обоих методах |
+| Маршрут и повторное чтение | [Результат](../include/result.h), [восстановление](../include/result.tpp) | `Paths.SnapshotSurvivesGraphAndServesSeveralTargets`, `Verification.EqualCostsWithDifferentRoutes` | Запросить разные цели одного снимка в тесте |
+| Нулевой цикл, границы и типы весов | [Релаксация](../include/algorithms.tpp) | `BellmanFord.ZeroCycleHasNoParentCycle`, `Dijkstra.MaximumIsAValidDistance`, `BellmanFord.RealOverflowIsNotUnreachability`, `Verification.FractionalWeightsAtReferenceLimit` | Сравнить тест на целых весах и ввод 0.5 в консоли |
+| Компоненты и изоляция | [Обход в ширину](../include/algorithms.tpp) | `Components.CampusAndIsolatedVertices`, `Components.TraceShowsQueueAndPreservesLabels` | Нажать «Компоненты» до и после C–D, открыть очередь в шагах |
+| Генерация | [Четыре формы](../include/generator.h) | `Generator.EmptyAndOneVertexForEveryTopology`, `Generator.RepeatSeedAndChangeWeightRange`, `Generator.EdgeCountLimitsAtMaximumSize`, `Generator.AlmostCompleteAtMaximumSize` | Для V = 6 ввести E = 16, затем 14. Повторить с тем же зерном |
+| Автоматическая проверка | [Контроль путей и групп](../include/verification.tpp), [перебор](../tests/exhaustive_test.cpp) | `Verification.EverySourceOnRandomGraphs`, `Verification.DetectsMergedAndSplitGroups`, `Exhaustive.FourVerticesAllWeights` | Нажать «Проверить» и открыть тест с повреждённым разбиением |
+| Ввод, отображение и сброс | [Консоль](../src/main.cpp), [окно](../src/ui.cpp), [кнопки и экспорт](../src/ui_smoke.h) | `Console.Acceptance`, `Qt.Smoke` | Найти путь из D, удалить связь, показать сброс и повтор |
+| Сравнение, отдельный обход и CSV | [Замер](../src/benchmark.cpp), [серия](../src/series.cpp) | `Measurement.CountsActualPassesIncludingTheStableOne`, `Measurement.EvenMedianUsesBothCentralSamples`, `Qt.Smoke` | Сравнить на ручном вводе и выгрузить CSV |
+| Порядок рёбер и графики | [Три порядка](../src/edge_order.cpp), [графики](../tools/chart.py) | `EdgeOrder.WeightThenEndpointsAndExactReverse`, `EdgeOrder.ShufflePreservesWeightsAndIsRepeatable`, `EdgeOrder.DetectsChangesEvenOffTheShortestRoute` | Показать [замеры](../results/README.md) для общего источника |
 
-Тесты с префиксом `Search` параметризованы. CTest показывает их с префиксом `Methods/` и названием алгоритма. [Команды запуска](../README.md) и [результаты проверок](checks.md).
+[Сборка и запуск](../README.md) · [Протокол проверки](checks.md) · [Сценарий показа](defense.md)

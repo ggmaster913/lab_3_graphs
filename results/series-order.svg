@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="730" viewBox="0 0 1280 730">
+<title>Влияние порядка вставки рёбер</title>
+<rect width="1280" height="730" fill="white"/>
+<g font-family="Arial, sans-serif">
+<text x="32" y="46.00" text-anchor="start" font-size="30" font-weight="bold" fill="#142f48">Влияние порядка вставки рёбер</text>
+<text x="32" y="83.00" text-anchor="start" font-size="18" font-weight="normal" fill="#40596a">Случайный граф, V = 256, источник 0. Медиана 15 запусков, мкс. Перестановка и построение графа исключены из замера.</text>
+<rect x="900" y="108" width="348.00" height="496" fill="#f5f2fa"/>
+<text x="232" y="145.00" text-anchor="start" font-size="22" font-weight="bold" fill="#006b70">Дейкстра</text>
+<text x="576" y="145.00" text-anchor="start" font-size="22" font-weight="bold" fill="#ba481f">Беллман — Форд</text>
+<text x="926" y="145.00" text-anchor="start" font-size="22" font-weight="bold" fill="#65459a">Компоненты, BFS</text>
+<text x="32" y="189.00" text-anchor="start" font-size="20" font-weight="bold" fill="#142f48">E = 768</text>
+<text x="232" y="189.00" text-anchor="start" font-size="17" font-weight="normal" fill="#40596a">Доступно 256 из 256 вершин. Число проходов — 7.</text>
+<text x="926" y="189.00" text-anchor="start" font-size="17" font-weight="normal" fill="#40596a">Число компонент — 1</text>
+<text x="32" y="235.00" text-anchor="start" font-size="18" font-weight="normal" fill="#142f48">По возрастанию</text>
+<rect x="232" y="219" width="203.20" height="19" fill="#006b70"/>
+<text x="526" y="235.00" text-anchor="end" font-size="18" font-weight="bold" fill="#142f48">211,208</text>
+<rect x="576" y="219" width="204.00" height="19" fill="#ba481f"/>
+<text x="870" y="235.00" text-anchor="end" font-size="18" font-weight="bold" fill="#142f48">42,666</text>
+<rect x="926" y="219" width="199.81" height="19" fill="#65459a"/>
+<text x="1220" y="235.00" text-anchor="end" font-size="18" font-weight="bold" fill="#142f48">5,959</text>
+<text x="32" y="283.00" text-anchor="start" font-size="18" font-weight="normal" fill="#142f48">По убыванию</text>
+<rect x="232" y="267" width="202.64" height="19" fill="#006b70"/>
+<text x="526" y="283.00" text-anchor="end" font-size="18" font-weight="bold" fill="#142f48">210,625</text>
+<rect x="576" y="267" width="200.42" height="19" fill="#ba481f"/>
+<text x="870" y="283.00" text-anchor="end" font-size="18" font-weight="bold" fill="#142f48">41,917</text>
+<rect x="926" y="267" width="202.59" height="19" fill="#65459a"/>
+<text x="1220" y="283.00" text-anchor="end" font-size="18" font-weight="bold" fill="#142f48">6,042</text>
+<text x="32" y="331.00" text-anchor="start" font-size="18" font-weight="normal" fill="#142f48">Перемешаны</text>
+<rect x="232" y="315" width="204.00" height="19" fill="#006b70"/>
+<text x="526" y="331.00" text-anchor="end" font-size="18" font-weight="bold" fill="#142f48">212,041</text>
+<rect x="576" y="315" width="202.21" height="19" fill="#ba481f"/>
+<text x="870" y="331.00" text-anchor="end" font-size="18" font-weight="bold" fill="#142f48">42,292</text>
+<rect x="926" y="315" width="204.00" height="19" fill="#65459a"/>
+<text x="1220" y="331.00" text-anchor="end" font-size="18" font-weight="bold" fill="#142f48">6,084</text>
+<rect x="32" y="366" width="1216.00" height="1" fill="#ccdae1"/>
+<text x="32" y="408.00" text-anchor="start" font-size="20" font-weight="bold" fill="#142f48">E = 8 160</text>
+<text x="232" y="408.00" text-anchor="start" font-size="17" font-weight="normal" fill="#40596a">Доступно 256 из 256 вершин. Число проходов — 5.</text>
+<text x="926" y="408.00" text-anchor="start" font-size="17" font-weight="normal" fill="#40596a">Число компонент — 1</text>
+<text x="32" y="454.00" text-anchor="start" font-size="18" font-weight="normal" fill="#142f48">По возрастанию</text>
+<rect x="232" y="438" width="203.65" height="19" fill="#006b70"/>
+<text x="526" y="454.00" text-anchor="end" font-size="18" font-weight="bold" fill="#142f48">265,584</text>
+<rect x="576" y="438" width="203.23" height="19" fill="#ba481f"/>
+<text x="870" y="454.00" text-anchor="end" font-size="18" font-weight="bold" fill="#142f48">218,583</text>
+<rect x="926" y="438" width="203.58" height="19" fill="#65459a"/>
+<text x="1220" y="454.00" text-anchor="end" font-size="18" font-weight="bold" fill="#142f48">39,917</text>
+<text x="32" y="502.00" text-anchor="start" font-size="18" font-weight="normal" fill="#142f48">По убыванию</text>
+<rect x="232" y="486" width="202.72" height="19" fill="#006b70"/>
+<text x="526" y="502.00" text-anchor="end" font-size="18" font-weight="bold" fill="#142f48">264,375</text>
+<rect x="576" y="486" width="201.72" height="19" fill="#ba481f"/>
+<text x="870" y="502.00" text-anchor="end" font-size="18" font-weight="bold" fill="#142f48">216,959</text>
+<rect x="926" y="486" width="204.00" height="19" fill="#65459a"/>
+<text x="1220" y="502.00" text-anchor="end" font-size="18" font-weight="bold" fill="#142f48">40,000</text>
+<text x="32" y="550.00" text-anchor="start" font-size="18" font-weight="normal" fill="#142f48">Перемешаны</text>
+<rect x="232" y="534" width="204.00" height="19" fill="#006b70"/>
+<text x="526" y="550.00" text-anchor="end" font-size="18" font-weight="bold" fill="#142f48">266,042</text>
+<rect x="576" y="534" width="204.00" height="19" fill="#ba481f"/>
+<text x="870" y="550.00" text-anchor="end" font-size="18" font-weight="bold" fill="#142f48">219,416</text>
+<rect x="926" y="534" width="204.00" height="19" fill="#65459a"/>
+<text x="1220" y="550.00" text-anchor="end" font-size="18" font-weight="bold" fill="#142f48">40,000</text>
+<rect x="32" y="620" width="1216.00" height="1" fill="#ccdae1"/>
+<text x="32" y="657.00" text-anchor="start" font-size="18" font-weight="bold" fill="#142f48">В каждой тройке полос своя шкала от нуля. Сравнивайте порядки внутри одной тройки.</text>
+<text x="32" y="695.00" text-anchor="start" font-size="18" font-weight="normal" fill="#40596a">Ключ сортировки — вес, меньший и больший номера вершин. Зерно графа 913, перестановки 2718. Сборка Release.</text>
+</g></svg>
