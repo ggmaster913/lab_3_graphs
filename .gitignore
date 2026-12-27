@@ -1,0 +1,14 @@
+.DS_Store
+/build*/
+/cmake-build*/
+/out/
+.cache/
+.idea/
+*.dSYM/
+*.o
+*.a
+*.profraw
+*.profdata
+~$*
+.env
+.env.*
