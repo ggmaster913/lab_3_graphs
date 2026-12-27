@@ -31,8 +31,10 @@ public:
     DynamicArray<int> pathTo(int target) const;
 
 private:
-    int source_;
+    // Присваивание идёт в порядке объявления. Если копия массива не удалась,
+    // прежние метки остаются на месте, а номер источника ещё не изменён.
     DynamicArray<detail::Mark<W>> marks_;
+    int source_;
 
     Paths(int source, int n);
     template<class T>
@@ -47,8 +49,9 @@ public:
     const DynamicArray<int>& labels() const { return labels_; }
 
 private:
-    int count_ = 0;
+    // Число компонент меняется только после успешного копирования меток.
     DynamicArray<int> labels_;
+    int count_ = 0;
 
     explicit Components(int n);
     template<class W>

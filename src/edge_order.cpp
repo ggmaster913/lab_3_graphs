@@ -2,6 +2,8 @@
 #include "algorithms.h"
 #include "generator.h"
 
+#include <stdexcept>
+
 namespace lab {
 namespace {
 
@@ -59,6 +61,9 @@ void shuffleLinks(DynamicArray<Link>& links, unsigned seed) {
 } // namespace
 
 Graph<double> reordered(const Graph<double>& graph, EdgeOrder order, unsigned seed) {
+    if (order != EdgeOrder::Ascending && order != EdgeOrder::Descending && order != EdgeOrder::Shuffled)
+        throw std::invalid_argument("Неизвестный порядок вставки рёбер");
+
     DynamicArray<Link> links = extract(graph);
     const int n = links.GetSize();
     DynamicArray<Link> buffer(n);

@@ -50,6 +50,11 @@ TEST(Measurement, RejectInvalidRequestsAndReportWriteFailure) {
     EXPECT_THROW(exportTiming(Timing{}, "."), std::runtime_error);
 }
 
+TEST(EdgeOrder, RejectsUnknownOrder) {
+    const Graph<double> graph(1);
+    EXPECT_THROW(reordered(graph, static_cast<EdgeOrder>(99), 17), std::invalid_argument);
+}
+
 TEST(EdgeOrder, WeightThenEndpointsAndExactReverse) {
     Graph<double> graph(5);
     graph.addEdge(2, 0, 3);

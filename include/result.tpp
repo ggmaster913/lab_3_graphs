@@ -5,7 +5,7 @@
 namespace lab {
 
 template<class W>
-Paths<W>::Paths(int source, int n) : source_(source), marks_(n) {
+Paths<W>::Paths(int source, int n) : marks_(n), source_(source) {
     marks_[source].reached = true;
 }
 

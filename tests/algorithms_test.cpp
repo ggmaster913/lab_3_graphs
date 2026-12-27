@@ -186,6 +186,40 @@ TEST(BellmanFord, RealOverflowIsNotUnreachability) {
     checkRealOverflow(Algorithm::BellmanFord);
 }
 
+TEST(Paths, CopyAssignmentAndSelfAssignment) {
+    Paths<int> answer = shortestPaths(Graph<int>(1), 0, Algorithm::Dijkstra);
+    const Paths<int> other = shortestPaths(campus(), 2, Algorithm::BellmanFord);
+    answer = other;
+    ASSERT_EQ(answer.size(), 4);
+    EXPECT_EQ(answer.source(), 2);
+    EXPECT_EQ(answer.distance(0), 3);
+    EXPECT_FALSE(answer.reachable(3));
+
+    const Paths<int>& same = answer;
+    answer = same;
+    const DynamicArray<int> route = answer.pathTo(0);
+    ASSERT_EQ(route.GetSize(), 3);
+    EXPECT_EQ(route[0], 2);
+    EXPECT_EQ(route[1], 1);
+    EXPECT_EQ(route[2], 0);
+}
+
+TEST(Components, CopyAssignmentAndSelfAssignment) {
+    Components answer = components(Graph<int>(1));
+    const Components other = components(campus());
+    answer = other;
+    ASSERT_EQ(answer.size(), 4);
+    EXPECT_EQ(answer.count(), 2);
+    EXPECT_NE(answer.label(0), answer.label(3));
+
+    const Components& same = answer;
+    answer = same;
+    ASSERT_EQ(answer.size(), 4);
+    EXPECT_EQ(answer.count(), 2);
+    for (int v = 0; v < answer.size(); ++v)
+        EXPECT_EQ(answer.label(v), other.label(v));
+}
+
 TEST(Paths, SnapshotSurvivesGraphAndServesSeveralTargets) {
     // Временный граф уничтожается в конце первой строки.
     Paths<int> first = shortestPaths(campus(), 0, Algorithm::Dijkstra);
