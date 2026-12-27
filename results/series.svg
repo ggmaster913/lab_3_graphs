@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="800" viewBox="0 0 1260 800">
+<title>Время поиска от одного источника в микросекундах</title>
+<rect width="1260" height="800" fill="white"/>
+<g font-family="Arial, sans-serif" fill="#14344d">
+<text x="30" y="46" text-anchor="start" font-size="29" font-weight="bold">Сколько времени занимает поиск от одного источника</text>
+<text x="30" y="81" text-anchor="start" font-size="18" font-weight="normal">Медиана 15 запусков, мкс. По вертикали каждый шаг увеличивает время в 10 раз.</text>
+<circle cx="891" cy="75.00" r="5.6" fill="#00736f" stroke="white" stroke-width="1.5"/>
+<text x="906" y="81" text-anchor="start" font-size="18" font-weight="bold">Дейкстра</text>
+<rect x="1031" y="70.00" width="10" height="10" fill="#ad4819" stroke="white" stroke-width="1.5"/>
+<text x="1051" y="81" text-anchor="start" font-size="18" font-weight="bold">Беллман — Форд</text>
+<text x="34" y="136" text-anchor="start" font-size="20" font-weight="bold">Цепь от первой вершины</text>
+<text x="80" y="379.0" text-anchor="end" font-size="15" font-weight="normal">1</text>
+<path d="M91 374.0h309" stroke="#cfdee3"/>
+<text x="80" y="328.5" text-anchor="end" font-size="15" font-weight="normal">10</text>
+<path d="M91 323.5h309" stroke="#cfdee3"/>
+<text x="80" y="278.0" text-anchor="end" font-size="15" font-weight="normal">100</text>
+<path d="M91 273.0h309" stroke="#cfdee3"/>
+<text x="80" y="227.5" text-anchor="end" font-size="15" font-weight="normal">1000</text>
+<path d="M91 222.5h309" stroke="#cfdee3"/>
+<text x="80" y="177.0" text-anchor="end" font-size="15" font-weight="normal">10000</text>
+<path d="M91 172.0h309" stroke="#cfdee3"/>
+<text x="91" y="399" text-anchor="middle" font-size="16" font-weight="normal">64</text>
+<text x="194" y="399" text-anchor="middle" font-size="16" font-weight="normal">128</text>
+<text x="297" y="399" text-anchor="middle" font-size="16" font-weight="normal">256</text>
+<text x="400" y="399" text-anchor="middle" font-size="16" font-weight="normal">512</text>
+<polyline points="91,321.33 194,295.33 297,268.29 400,239.72" fill="none" stroke="#00736f" stroke-width="3"/>
+<circle cx="91" cy="321.33" r="5.6" fill="#00736f" stroke="white" stroke-width="1.5"/>
+<circle cx="194" cy="295.33" r="5.6" fill="#00736f" stroke="white" stroke-width="1.5"/>
+<circle cx="297" cy="268.29" r="5.6" fill="#00736f" stroke="white" stroke-width="1.5"/>
+<circle cx="400" cy="239.72" r="5.6" fill="#00736f" stroke="white" stroke-width="1.5"/>
+<polyline points="91,362.26 194,349.01 297,335.96 400,321.91" fill="none" stroke="#ad4819" stroke-width="3"/>
+<rect x="86" y="357.26" width="10" height="10" fill="#ad4819" stroke="white" stroke-width="1.5"/>
+<rect x="189" y="344.01" width="10" height="10" fill="#ad4819" stroke="white" stroke-width="1.5"/>
+<rect x="292" y="330.96" width="10" height="10" fill="#ad4819" stroke="white" stroke-width="1.5"/>
+<rect x="395" y="316.91" width="10" height="10" fill="#ad4819" stroke="white" stroke-width="1.5"/>
+<text x="444" y="136" text-anchor="start" font-size="20" font-weight="bold">Цепь от последней вершины</text>
+<text x="490" y="379.0" text-anchor="end" font-size="15" font-weight="normal">1</text>
+<path d="M501 374.0h309" stroke="#cfdee3"/>
+<text x="490" y="328.5" text-anchor="end" font-size="15" font-weight="normal">10</text>
+<path d="M501 323.5h309" stroke="#cfdee3"/>
+<text x="490" y="278.0" text-anchor="end" font-size="15" font-weight="normal">100</text>
+<path d="M501 273.0h309" stroke="#cfdee3"/>
+<text x="490" y="227.5" text-anchor="end" font-size="15" font-weight="normal">1000</text>
+<path d="M501 222.5h309" stroke="#cfdee3"/>
+<text x="490" y="177.0" text-anchor="end" font-size="15" font-weight="normal">10000</text>
+<path d="M501 172.0h309" stroke="#cfdee3"/>
+<text x="501" y="399" text-anchor="middle" font-size="16" font-weight="normal">64</text>
+<text x="604" y="399" text-anchor="middle" font-size="16" font-weight="normal">128</text>
+<text x="707" y="399" text-anchor="middle" font-size="16" font-weight="normal">256</text>
+<text x="810" y="399" text-anchor="middle" font-size="16" font-weight="normal">512</text>
+<polyline points="501,321.49 604,295.51 707,269.15 810,239.80" fill="none" stroke="#00736f" stroke-width="3"/>
+<circle cx="501" cy="321.49" r="5.6" fill="#00736f" stroke="white" stroke-width="1.5"/>
+<circle cx="604" cy="295.51" r="5.6" fill="#00736f" stroke="white" stroke-width="1.5"/>
+<circle cx="707" cy="269.15" r="5.6" fill="#00736f" stroke="white" stroke-width="1.5"/>
+<circle cx="810" cy="239.80" r="5.6" fill="#00736f" stroke="white" stroke-width="1.5"/>
+<polyline points="501,303.08 604,274.51 707,246.73 810,216.73" fill="none" stroke="#ad4819" stroke-width="3"/>
+<rect x="496" y="298.08" width="10" height="10" fill="#ad4819" stroke="white" stroke-width="1.5"/>
+<rect x="599" y="269.51" width="10" height="10" fill="#ad4819" stroke="white" stroke-width="1.5"/>
+<rect x="702" y="241.73" width="10" height="10" fill="#ad4819" stroke="white" stroke-width="1.5"/>
+<rect x="805" y="211.73" width="10" height="10" fill="#ad4819" stroke="white" stroke-width="1.5"/>
+<text x="854" y="136" text-anchor="start" font-size="20" font-weight="bold">Звезда от центра</text>
+<text x="900" y="379.0" text-anchor="end" font-size="15" font-weight="normal">1</text>
+<path d="M911 374.0h309" stroke="#cfdee3"/>
+<text x="900" y="328.5" text-anchor="end" font-size="15" font-weight="normal">10</text>
+<path d="M911 323.5h309" stroke="#cfdee3"/>
+<text x="900" y="278.0" text-anchor="end" font-size="15" font-weight="normal">100</text>
+<path d="M911 273.0h309" stroke="#cfdee3"/>
+<text x="900" y="227.5" text-anchor="end" font-size="15" font-weight="normal">1000</text>
+<path d="M911 222.5h309" stroke="#cfdee3"/>
+<text x="900" y="177.0" text-anchor="end" font-size="15" font-weight="normal">10000</text>
+<path d="M911 172.0h309" stroke="#cfdee3"/>
+<text x="911" y="399" text-anchor="middle" font-size="16" font-weight="normal">64</text>
+<text x="1014" y="399" text-anchor="middle" font-size="16" font-weight="normal">128</text>
+<text x="1117" y="399" text-anchor="middle" font-size="16" font-weight="normal">256</text>
+<text x="1220" y="399" text-anchor="middle" font-size="16" font-weight="normal">512</text>
+<polyline points="911,311.86 1014,283.47 1117,255.46 1220,225.42" fill="none" stroke="#00736f" stroke-width="3"/>
+<circle cx="911" cy="311.86" r="5.6" fill="#00736f" stroke="white" stroke-width="1.5"/>
+<circle cx="1014" cy="283.47" r="5.6" fill="#00736f" stroke="white" stroke-width="1.5"/>
+<circle cx="1117" cy="255.46" r="5.6" fill="#00736f" stroke="white" stroke-width="1.5"/>
+<circle cx="1220" cy="225.42" r="5.6" fill="#00736f" stroke="white" stroke-width="1.5"/>
+<polyline points="911,362.26 1014,349.30 1117,337.28 1220,322.26" fill="none" stroke="#ad4819" stroke-width="3"/>
+<rect x="906" y="357.26" width="10" height="10" fill="#ad4819" stroke="white" stroke-width="1.5"/>
+<rect x="1009" y="344.30" width="10" height="10" fill="#ad4819" stroke="white" stroke-width="1.5"/>
+<rect x="1112" y="332.28" width="10" height="10" fill="#ad4819" stroke="white" stroke-width="1.5"/>
+<rect x="1215" y="317.26" width="10" height="10" fill="#ad4819" stroke="white" stroke-width="1.5"/>
+<text x="34" y="446" text-anchor="start" font-size="20" font-weight="bold">Случайный граф, E = 3V</text>
+<text x="80" y="689.0" text-anchor="end" font-size="15" font-weight="normal">1</text>
+<path d="M91 684.0h309" stroke="#cfdee3"/>
+<text x="80" y="638.5" text-anchor="end" font-size="15" font-weight="normal">10</text>
+<path d="M91 633.5h309" stroke="#cfdee3"/>
+<text x="80" y="588.0" text-anchor="end" font-size="15" font-weight="normal">100</text>
+<path d="M91 583.0h309" stroke="#cfdee3"/>
+<text x="80" y="537.5" text-anchor="end" font-size="15" font-weight="normal">1000</text>
+<path d="M91 532.5h309" stroke="#cfdee3"/>
+<text x="80" y="487.0" text-anchor="end" font-size="15" font-weight="normal">10000</text>
+<path d="M91 482.0h309" stroke="#cfdee3"/>
+<text x="91" y="709" text-anchor="middle" font-size="16" font-weight="normal">64</text>
+<text x="194" y="709" text-anchor="middle" font-size="16" font-weight="normal">128</text>
+<text x="297" y="709" text-anchor="middle" font-size="16" font-weight="normal">256</text>
+<text x="400" y="709" text-anchor="middle" font-size="16" font-weight="normal">512</text>
+<polyline points="91,622.08 194,593.25 297,565.65 400,536.99" fill="none" stroke="#00736f" stroke-width="3"/>
+<circle cx="91" cy="622.08" r="5.6" fill="#00736f" stroke="white" stroke-width="1.5"/>
+<circle cx="194" cy="593.25" r="5.6" fill="#00736f" stroke="white" stroke-width="1.5"/>
+<circle cx="297" cy="565.65" r="5.6" fill="#00736f" stroke="white" stroke-width="1.5"/>
+<circle cx="400" cy="536.99" r="5.6" fill="#00736f" stroke="white" stroke-width="1.5"/>
+<polyline points="91,635.01 194,622.52 297,595.30 400,580.29" fill="none" stroke="#ad4819" stroke-width="3"/>
+<rect x="86" y="630.01" width="10" height="10" fill="#ad4819" stroke="white" stroke-width="1.5"/>
+<rect x="189" y="617.52" width="10" height="10" fill="#ad4819" stroke="white" stroke-width="1.5"/>
+<rect x="292" y="590.30" width="10" height="10" fill="#ad4819" stroke="white" stroke-width="1.5"/>
+<rect x="395" y="575.29" width="10" height="10" fill="#ad4819" stroke="white" stroke-width="1.5"/>
+<text x="444" y="446" text-anchor="start" font-size="20" font-weight="bold">Случайный граф, 25% пар</text>
+<text x="490" y="689.0" text-anchor="end" font-size="15" font-weight="normal">1</text>
+<path d="M501 684.0h309" stroke="#cfdee3"/>
+<text x="490" y="638.5" text-anchor="end" font-size="15" font-weight="normal">10</text>
+<path d="M501 633.5h309" stroke="#cfdee3"/>
+<text x="490" y="588.0" text-anchor="end" font-size="15" font-weight="normal">100</text>
+<path d="M501 583.0h309" stroke="#cfdee3"/>
+<text x="490" y="537.5" text-anchor="end" font-size="15" font-weight="normal">1000</text>
+<path d="M501 532.5h309" stroke="#cfdee3"/>
+<text x="490" y="487.0" text-anchor="end" font-size="15" font-weight="normal">10000</text>
+<path d="M501 482.0h309" stroke="#cfdee3"/>
+<text x="501" y="709" text-anchor="middle" font-size="16" font-weight="normal">64</text>
+<text x="604" y="709" text-anchor="middle" font-size="16" font-weight="normal">128</text>
+<text x="707" y="709" text-anchor="middle" font-size="16" font-weight="normal">256</text>
+<text x="810" y="709" text-anchor="middle" font-size="16" font-weight="normal">512</text>
+<polyline points="501,617.10 604,589.10 707,559.56 810,529.62" fill="none" stroke="#00736f" stroke-width="3"/>
+<circle cx="501" cy="617.10" r="5.6" fill="#00736f" stroke="white" stroke-width="1.5"/>
+<circle cx="604" cy="589.10" r="5.6" fill="#00736f" stroke="white" stroke-width="1.5"/>
+<circle cx="707" cy="559.56" r="5.6" fill="#00736f" stroke="white" stroke-width="1.5"/>
+<circle cx="810" cy="529.62" r="5.6" fill="#00736f" stroke="white" stroke-width="1.5"/>
+<polyline points="501,622.30 604,589.96 707,556.47 810,531.52" fill="none" stroke="#ad4819" stroke-width="3"/>
+<rect x="496" y="617.30" width="10" height="10" fill="#ad4819" stroke="white" stroke-width="1.5"/>
+<rect x="599" y="584.96" width="10" height="10" fill="#ad4819" stroke="white" stroke-width="1.5"/>
+<rect x="702" y="551.47" width="10" height="10" fill="#ad4819" stroke="white" stroke-width="1.5"/>
+<rect x="805" y="526.52" width="10" height="10" fill="#ad4819" stroke="white" stroke-width="1.5"/>
+<text x="854" y="446" text-anchor="start" font-size="20" font-weight="bold">Полный граф</text>
+<text x="900" y="689.0" text-anchor="end" font-size="15" font-weight="normal">1</text>
+<path d="M911 684.0h309" stroke="#cfdee3"/>
+<text x="900" y="638.5" text-anchor="end" font-size="15" font-weight="normal">10</text>
+<path d="M911 633.5h309" stroke="#cfdee3"/>
+<text x="900" y="588.0" text-anchor="end" font-size="15" font-weight="normal">100</text>
+<path d="M911 583.0h309" stroke="#cfdee3"/>
+<text x="900" y="537.5" text-anchor="end" font-size="15" font-weight="normal">1000</text>
+<path d="M911 532.5h309" stroke="#cfdee3"/>
+<text x="900" y="487.0" text-anchor="end" font-size="15" font-weight="normal">10000</text>
+<path d="M911 482.0h309" stroke="#cfdee3"/>
+<text x="911" y="709" text-anchor="middle" font-size="16" font-weight="normal">64</text>
+<text x="1014" y="709" text-anchor="middle" font-size="16" font-weight="normal">128</text>
+<text x="1117" y="709" text-anchor="middle" font-size="16" font-weight="normal">256</text>
+<text x="1220" y="709" text-anchor="middle" font-size="16" font-weight="normal">512</text>
+<polyline points="911,606.58 1014,578.06 1117,548.85 1220,518.53" fill="none" stroke="#00736f" stroke-width="3"/>
+<circle cx="911" cy="606.58" r="5.6" fill="#00736f" stroke="white" stroke-width="1.5"/>
+<circle cx="1014" cy="578.06" r="5.6" fill="#00736f" stroke="white" stroke-width="1.5"/>
+<circle cx="1117" cy="548.85" r="5.6" fill="#00736f" stroke="white" stroke-width="1.5"/>
+<circle cx="1220" cy="518.53" r="5.6" fill="#00736f" stroke="white" stroke-width="1.5"/>
+<polyline points="911,589.52 1014,567.36 1117,538.30 1220,508.05" fill="none" stroke="#ad4819" stroke-width="3"/>
+<rect x="906" y="584.52" width="10" height="10" fill="#ad4819" stroke="white" stroke-width="1.5"/>
+<rect x="1009" y="562.36" width="10" height="10" fill="#ad4819" stroke="white" stroke-width="1.5"/>
+<rect x="1112" y="533.30" width="10" height="10" fill="#ad4819" stroke="white" stroke-width="1.5"/>
+<rect x="1215" y="503.05" width="10" height="10" fill="#ad4819" stroke="white" stroke-width="1.5"/>
+<text x="30" y="768" text-anchor="start" font-size="17" font-weight="normal">По горизонтали — число вершин V. Поиск начинается с вершины 0, кроме второй цепи. Зерно генератора 913.</text>
+</g></svg>

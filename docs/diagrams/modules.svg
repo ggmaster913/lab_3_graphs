@@ -1,23 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="312" viewBox="0 0 1000 312">
- <defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#385a72" d="M0 0L7 3.5 0 7Z"/></marker></defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="336" viewBox="0 0 1000 336">
+ <defs>
+  <marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+   <path fill="#385a72" d="M0 0L7 3.5 0 7Z"/>
+  </marker>
+ </defs>
  <g fill="#eaf6f5" stroke="#006d69" stroke-width="2">
-  <rect x="6" y="6" width="194" height="58" rx="6"/><rect x="405" y="6" width="190" height="58" rx="6"/>
-  <rect x="6" y="128" width="194" height="58" rx="6"/><rect x="272" y="128" width="194" height="58" rx="6"/>
-  <rect x="534" y="128" width="194" height="58" rx="6"/><rect x="800" y="128" width="194" height="58" rx="6"/>
-  <rect x="138" y="248" width="194" height="58" rx="6"/><rect x="534" y="248" width="194" height="58" rx="6"/>
+  <rect x="399" y="6" width="210" height="58" rx="6"/>
+  <rect x="6" y="118" width="188" height="58" rx="6"/><rect x="270" y="118" width="188" height="58" rx="6"/>
+  <rect x="536" y="118" width="188" height="58" rx="6"/><rect x="802" y="118" width="188" height="58" rx="6"/>
+  <rect x="112" y="232" width="188" height="58" rx="6"/><rect x="417" y="232" width="188" height="58" rx="6"/>
+  <rect x="802" y="232" width="188" height="58" rx="6"/>
  </g>
  <g font-family="Arial,sans-serif" text-anchor="middle" fill="#14344d" font-size="22" font-weight="bold">
-  <text x="103" y="43">Тесты</text><text x="500" y="43">Приложение</text>
-  <text x="103" y="165">Генерация</text><text x="369" y="165">Алгоритмы</text>
-  <text x="631" y="165">Проверка</text><text x="897" y="165">Измерения</text>
-  <text x="235" y="285">Хранение</text><text x="631" y="285">Результат</text>
+  <text x="504" y="43">Приложение</text>
+  <text x="100" y="155">Генерация</text><text x="364" y="155">Проверка</text>
+  <text x="630" y="155">Алгоритмы</text><text x="896" y="155">Измерения</text>
+  <text x="206" y="269">Хранение</text><text x="511" y="269">Результат</text>
+  <text x="896" y="269">Тесты</text>
  </g>
  <g stroke="#385a72" stroke-width="2.4" fill="none" marker-end="url(#a)">
-  <path d="M103 64V126"/><path d="M200 34H324V82 M324 94V126"/>
-  <path d="M445 64V88H165V126"/><path d="M469 64V103H406V126"/>
-  <path d="M530 64V90H606V126"/><path d="M595 34H897V126"/>
-  <path d="M103 186V277H136"/><path d="M342 186V216H269V246"/>
-  <path d="M409 186V226 M409 238V277H532"/><path d="M625 186V246"/>
-  <path d="M548 186V232H303V246"/><path d="M845 186V207H631 M619 207H554 M542 207H453V187"/>
+  <path d="M399 35H100V116"/><path d="M455 64V90H364V116"/>
+  <path d="M553 64V90H630V116"/><path d="M609 35H896V116"/>
+  <path d="M100 176V203H160V230"/>
+  <path d="M319 176V203H253V230"/><path d="M407 176V203H466V230"/>
+  <path d="M575 176V230"/><path d="M648 176V322H206V292"/>
+  <path d="M802 147H726"/><path d="M896 232V178"/>
+  <path d="M802 261H704V178"/>
  </g>
 </svg>
